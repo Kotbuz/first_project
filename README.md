@@ -8,6 +8,6 @@
 1. Сохрани код в файл catch_game.py.
 2. Запусти в терминале: 
  ```
- python catch_game.py
+ python app.py
  ```
 3. Управление: ← / → или A / D. После проигрыша — клик мышью, Space или Enter.
