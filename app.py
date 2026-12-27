@@ -274,7 +274,7 @@ class CatchGame:
             f"ИГРА ОКОНЧЕНА\n\nСчёт: {self.score}\nРекорд: {self.high_score}\n\nНажми SPACE или кликни"
         )
 
-        def _loop(self) -> None:
+    def _loop(self) -> None:
         if self.state == "PLAYING":
             self._move_paddle()
             self.tick += 1
