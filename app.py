@@ -274,7 +274,7 @@ class CatchGame:
             f"ИГРА ОКОНЧЕНА\n\nСчёт: {self.score}\nРекорд: {self.high_score}\n\nНажми SPACE или кликни"
         )
 
-    def _loop(self) -> None:
+        def _loop(self) -> None:
         if self.state == "PLAYING":
             self._move_paddle()
             self.tick += 1
@@ -282,3 +282,21 @@ class CatchGame:
             if self.magnet_timer > 0:
                 self.magnet_timer -= 1
                 if self.magnet_timer == 0:
+                    self.canvas.itemconfig(self.paddle, fill="#4cc9f0")
+            if self.tick % 15 == 0:
+                self._update_hud()
+
+            delay = max(14, 34 - self.score // 8)
+            if self.tick % delay == 0:
+                self._spawn_item()
+
+            self._update_items()
+            self._update_floating_texts()
+
+        self.root.after(16, self._loop)
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    CatchGame(root)
+    root.mainloop()
